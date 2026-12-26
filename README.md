@@ -1,4 +1,4 @@
-# 📄 Emissão de Termo de Retirada de Mercadoria
+# 📄 Emissão de Documentos · Distribuidora São Paulo
 
 ![HTML5](https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
@@ -6,16 +6,25 @@
 ![jsPDF](https://img.shields.io/badge/jsPDF-2.5.1-success?style=for-the-badge)
 ![LGPD](https://img.shields.io/badge/LGPD-Conforme-blue?style=for-the-badge)
 
-Uma aplicação web ágil, segura e totalmente responsiva desenvolvida para a **Distribuidora São Paulo (CD Alça Viária)**. O sistema automatiza a criação de **Termos de Autorização para Retirada de Mercadoria**, vinculando representantes outorgados às Notas Fiscais Eletrônicas (NF-e) dos clientes para controle logístico e fiscal.
+Aplicação web responsiva da **Distribuidora São Paulo** que reúne, em um só ambiente, a emissão dos documentos assinados pelos clientes:
+
+| Emissor | Finalidade |
+|---|---|
+| **Termo de Retirada** | Autoriza um representante a retirar a mercadoria de um pedido no CD Alça Viária |
+| **Autorização Permanente** | Autoriza até 6 motoristas e 4 veículos a retirar mercadorias por 30 a 180 dias |
+| **Cadastro de Endereço** | Registra um local de entrega diferente do endereço fiscal do cliente |
+
+**Acesso:** https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/
 
 ---
 
 ## ✨ Principais Recursos
 
-- 📑 **Geração de PDF no Client-Side:** Processamento 100% local através da biblioteca [jsPDF](https://github.com/parallax/jsPDF). Os dados das NF-es e clientes não passam por servidores externos, garantindo privacidade e velocidade.
+- 📑 **Geração de PDF no Client-Side:** Processamento local através da biblioteca [jsPDF](https://github.com/parallax/jsPDF). Nenhum dado é salvo ou enviado, com uma única exceção: no Cadastro de Endereço, o CEP digitado é consultado no serviço público [ViaCEP](https://viacep.com.br).
 - 📐 **Algoritmo Auto-Fit de Paginação:** O PDF ajusta dinamicamente a escala dos elementos gráficos e fontes para garantir que o documento caiba perfeitamente em uma única página A4.
-- ✍️ **Suporte à Assinatura Digital / Presencial:** Espaço reservado para validação jurídica via [gov.br](https://assinador.iti.br) (Lei nº 14.063/2020) ou registro de confirmação direta via WhatsApp.
-- ⚠️ **Alerta para Vendas À Vista:** Exibição automática de modal informativo destacando o prazo máximo de **7 dias** para a retirada de pedidos pagos à vista.
+- ✍️ **Assinatura Digital:** Espaço reservado para assinatura via [gov.br](https://assinador.iti.br) (Lei nº 14.063/2020). O Termo de Retirada também aceita confirmação por WhatsApp.
+- ⚠️ **Alerta para Vendas À Vista (Termo de Retirada):** Exibição automática de modal informativo destacando o prazo máximo de **7 dias** para a retirada de pedidos pagos à vista.
+- 👤 **Responsabilidade do RCA (Cadastro de Endereço):** Janela de identificação e aceite quando o RCA assina o documento.
 - 🔒 **Conformidade com a LGPD:** Informes transparentes sobre o tratamento e armazenamento seguro dos dados (Art. 7º, II e V da Lei nº 13.709/2018).
 - 🎭 **Validação e Máscaras em Tempo Real:**
   - Validação algorítmica de **CPF** e **CNPJ**.
@@ -41,37 +50,41 @@ O projeto utiliza tecnologias web nativas (*Vanilla Web Development*), eliminand
 
 ```text
 .
+├── index.html                  # Página inicial com os emissores
+├── termo-retirada/
+│   ├── index.html
+│   └── formulario.js           # Campos, regras e conteúdo do PDF
+├── autorizacao-permanente/     # Mesma estrutura
+├── cadastro-endereco/          # Mesma estrutura
+├── comum/
+│   ├── estilo.css              # Estilos de todas as páginas
+│   ├── layout.js               # Menu e rodapé
+│   ├── formulario.js           # Máscaras, validações, campos e janelas
+│   └── pdf.js                  # Blocos do PDF, ajuste a uma página e download
 ├── assets/
-│   ├── logo.png         # Logo principal da empresa (site)
-│   ├── logo-mobile.png  # Logo reduzida, usada no site em telas de até 560px
-│   ├── og-image.png     # Imagem de prévia ao compartilhar o link do site
-│   ├── logo-base64.js   # Mesma logo em Base64, usada no PDF
-│   └── logo-mini.ico    # Favicon da aplicação
-├── index.html           # Interface principal da aplicação
-├── style.css            # Estilização global, temas e layout
-├── script.js            # Regras de negócio, validações e geração do PDF
-└── README.md            # Documentação do projeto
+│   ├── logo.png                # Logo principal (site)
+│   ├── logo-mobile.png         # Logo reduzida, em telas de até 560px
+│   ├── logo-base64.js          # Logo em Base64, usada nos PDFs
+│   ├── og-image.png            # Prévia ao compartilhar o link
+│   └── logo-mini.ico           # Favicon
+└── README.md
 ```
 
 > **Ao trocar a logo:** substitua `assets/logo.png` e atualize a string Base64 em `assets/logo-base64.js`. A versão em Base64 permite gerar o PDF com a logo também ao abrir o `index.html` direto do computador (`file://`).
+
+> **Para incluir um novo emissor:** crie a pasta com `index.html` e `formulario.js`, acrescente-o em `EMISSORES` (`comum/layout.js`) e adicione um cartão na página inicial.
 
 ---
 
 ## 📋 Fluxo de Utilização
 
-1. **Preenchimento dos Dados:**
-   - **Identificação:** Nº do Pedido e Data de Emissão.
-   - **Cliente (Outorgante):** Razão Social/Nome, CPF/CNPJ, NF-e, Orçamento, Valor e Plano de Pagamento. *(Ao selecionar "A VISTA", o modal explicativo será exibido)*.
-   - **Representante (Outorgado):** Nome do retirante, CPF, Cód. RCA e Placa do Veículo.
-   - **Retirada:** Data, Horário e Local/Doca.
-   - **WhatsApp (Opcional):** Dados de confirmação.
-
-2. **Validação & Emissão:**
-   - Clique em **"Gerar PDF"**. O sistema fará a checagem dos campos obrigatórios e da validade dos documentos.
-   - O download do documento `Termo_Retirada_Pedido_[NUMERO].pdf` é iniciado automaticamente.
-
-3. **Assinatura & Entrega:**
-   - O documento gerado pode ser enviado para a assinatura digital do titular via [gov.br](https://assinador.iti.br) ou assinado presencialmente pela equipe de expedição no ato da entrega.
+1. Escolha o documento na página inicial.
+2. Preencha os dados. Campos com `*` são obrigatórios.
+3. Clique em **"Gerar PDF"**. O sistema valida os campos e baixa o arquivo:
+   - `Termo_Retirada_Pedido_[NUMERO].pdf`
+   - `Autorizacao_Permanente_[CLIENTE].pdf`
+   - `Cadastro_Entrega_[CODIGO].pdf`
+4. Assine o PDF no [gov.br](https://assinador.iti.br) e envie à Distribuidora.
 
 ---
 

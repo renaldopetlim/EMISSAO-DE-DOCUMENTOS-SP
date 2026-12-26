@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="only light">
+    <title>Autorização Permanente de Retirada</title>
+    <meta name="description" content="Cadastro de motoristas e veículos autorizados a retirar mercadorias na Distribuidora São Paulo · CD Alça Viária.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Autorização Permanente de Retirada">
+    <meta property="og:description" content="Cadastro de motoristas e veículos autorizados a retirar mercadorias na Distribuidora São Paulo · CD Alça Viária.">
+    <meta property="og:url" content="https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/autorizacao-permanente/">
+    <meta property="og:image" content="https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo Distribuidora São Paulo">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="../assets/logo-mini.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../comum/estilo.css">
+</head>
+<body data-raiz="../" data-pagina="autorizacao-permanente">
+    <header>
+        <div class="hd">
+            <a href="../index.html" class="logo-link" title="Voltar ao início">
+                <picture>
+                    <source media="(max-width: 560px)" srcset="../assets/logo-mobile.png" width="256" height="249">
+                    <img alt="Logo Distribuidora São Paulo" src="../assets/logo.png" class="logo" width="800" height="228">
+                </picture>
+            </a>
+            <div>
+                <b>EMISSÃO DE AUTORIZAÇÃO PERMANENTE</b>
+                <span>Distribuidora São Paulo · CD Alça Viária</span>
+            </div>
+        </div>
+        <nav id="menu" aria-label="Emissores"></nav>
+    </header>
+    <main>
+        <h1>Autorização Permanente de Portadores</h1>
+        <p class="sub">Cadastre motoristas, veículos e defina a validade (máx. 6 meses).</p>
+        
+        <div id="f"></div>
+        
+        <div class="bar">
+            <button class="pri" id="go" type="button">Gerar PDF</button>
+            <button class="sec" id="clr" type="button">Limpar</button>
+        </div>
+        
+        <div id="st" role="status"></div>
+        
+        <div class="steps">
+            <b>Depois de gerar:</b> abra o PDF no assinador do gov.br (assinador.iti.br), assine como titular e envie o arquivo à Distribuidora. <b>Atenção:</b> Esta autorização só entra em vigor após receber a assinatura eletrônica do cliente.
+        </div>
+    </main>
+    <footer id="rodape"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="../assets/logo-base64.js"></script>
+    <script src="../comum/layout.js"></script>
+    <script src="../comum/formulario.js"></script>
+    <script src="../comum/pdf.js"></script>
+    <script src="formulario.js"></script>
+</body>
+</html>

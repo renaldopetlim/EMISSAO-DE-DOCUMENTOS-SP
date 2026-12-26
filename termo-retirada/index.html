@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="only light">
+    <title>Termo de Autorização para Retirada de Mercadoria</title>
+    <meta name="description" content="Emissão do termo de autorização para retirada de mercadoria da Distribuidora São Paulo · CD Alça Viária.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Termo de Autorização para Retirada de Mercadoria">
+    <meta property="og:description" content="Emissão do termo de autorização para retirada de mercadoria da Distribuidora São Paulo · CD Alça Viária.">
+    <meta property="og:url" content="https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/termo-retirada/">
+    <meta property="og:image" content="https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo Distribuidora São Paulo">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="../assets/logo-mini.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../comum/estilo.css">
+</head>
+<body data-raiz="../" data-pagina="termo-retirada">
+    <header>
+        <div class="hd">
+            <a href="../index.html" class="logo-link" title="Voltar ao início">
+                <picture>
+                    <source media="(max-width: 560px)" srcset="../assets/logo-mobile.png" width="256" height="249">
+                    <img alt="Logo Distribuidora São Paulo" src="../assets/logo.png" class="logo" width="800" height="228">
+                </picture>
+            </a>
+            <div>
+                <b>EMISSÃO DE TERMO DE RETIRADA DE MATERIAL</b>
+                <span>Distribuidora São Paulo · CD Alça Viária</span>
+            </div>
+        </div>
+        <nav id="menu" aria-label="Emissores"></nav>
+    </header>
+    <main>
+        <h1>Termo de Autorização para Retirada de Mercadoria</h1>
+        <p class="sub">Preencha os dados, gere o PDF e assine no gov.br.</p>
+        
+        <div id="f"></div>
+        
+        <div class="bar">
+            <button class="pri" id="go" type="button">Gerar PDF</button>
+            <button class="sec" id="clr" type="button">Limpar</button>
+        </div>
+        
+        <div id="st" role="status"></div>
+        
+        <div class="steps">
+            <p style="margin: 0;"><b>1. Depois de gerar:</b> Abra o PDF no assinador do gov.br (assinador.iti.br), assine como titular da NF-e e envie à Distribuidora. A assinatura aparece apenas na via digital.</p>
+            <p style="margin: 0 0 6px 0;"><b>2. Documentação:</b> O retirante deve apresentar <strong>documento de identidade com foto (RG/CNH)</strong> no ato da retirada.</p>
+        </div>
+        <div class="steps" style="margin-top: 10px; font-size: 0.8rem;">
+            <strong>🔒 LGPD e Privacidade:</strong> 
+            Os dados informados neste formulário são processados localmente e arquivados internamente junto à NF-e 
+            para fins de cumprimento de obrigação legal, fiscal e de controle logístico 
+            (Art. 7º, II e V da <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">
+                Lei nº 13.709/2018</a>).
+        </div>
+    </main>
+    <!-- Modal de Aviso para Pagamento À VISTA -->
+    <div id="modal-prazo" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-prazo-titulo" aria-describedby="modal-prazo-texto">
+        <div class="modal-content">
+            <h3 id="modal-prazo-titulo">⚠️ ATENÇÃO</h3>
+            <p id="modal-prazo-texto">O PRAZO MÁXIMO PARA RETIRADA DE PEDIDOS PAGOS É DE <strong>7 DIAS</strong>.</p>
+            <button type="button" id="btn-fechar-modal" class="pri">Entendido</button>
+        </div>
+    </div>
+    <footer id="rodape"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="../assets/logo-base64.js"></script>
+    <script src="../comum/layout.js"></script>
+    <script src="../comum/formulario.js"></script>
+    <script src="../comum/pdf.js"></script>
+    <script src="formulario.js"></script>
+</body>
+</html>

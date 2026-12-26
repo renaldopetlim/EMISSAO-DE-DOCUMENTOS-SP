@@ -61,8 +61,14 @@ header {
   gap: 14px;
 }
 
-.hd picture {
+.hd picture,
+.hd .logo-link {
   flex-shrink: 0;
+}
+
+.hd .logo-link {
+  display: block;
+  border-radius: 8px;
 }
 
 .hd .logo {
@@ -84,6 +90,44 @@ header {
   opacity: 0.85;
 }
 
+/* Menu entre os emissores */
+.menu-in {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  gap: 4px;
+}
+
+#menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 8px 8px 0 0;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+#menu a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#menu a[aria-current="page"] {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
    4. Conteúdo Principal & Tipografia
    ========================================================================== */
@@ -102,6 +146,41 @@ h1 {
   color: var(--mut);
   font-size: 0.88rem;
   margin: 0 0 14px;
+}
+
+/* Página inicial: cartões dos emissores */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--acc);
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--acc);
+  box-shadow: 0 4px 14px rgba(23, 38, 77, 0.12);
+}
+
+.card strong {
+  font-size: 1rem;
+}
+
+.card span {
+  font-size: 0.85rem;
+  color: var(--mut);
 }
 
 /* ==========================================================================
@@ -166,6 +245,49 @@ input:focus, select:focus {
 
 input.bad, select.bad {
   border-color: var(--err);
+}
+
+input[readonly] {
+  background: var(--line);
+  color: var(--mut);
+  cursor: not-allowed;
+}
+
+/* Grupos repetíveis (motoristas / veículos) */
+.rep-item + .rep-item {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.rep-item[hidden],
+.rep-add[hidden] {
+  display: none;
+}
+
+.rep-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rep-del {
+  background: transparent;
+  color: var(--err);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+}
+
+.sec.rep-add {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-style: dashed;
+  color: var(--acc);
 }
 
 .msg {
@@ -234,8 +356,22 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
   .hd {
     justify-content: flex-start;
+  }
+
+  .menu-in {
+    padding: 0 8px;
+    gap: 2px;
+  }
+
+  #menu a {
+    padding: 8px 6px;
+    font-size: 0.75rem;
   }
 
   .hd .logo {
@@ -334,6 +470,7 @@ footer {
   justify-content: center;
   align-items: center;
   z-index: 9999;
+  overflow-y: auto;
   padding: 16px;
   backdrop-filter: blur(2px);
 }
@@ -343,6 +480,7 @@ footer {
 }
 
 .modal-content {
+  margin: auto;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="only light">
+    <title>Cadastro de Novo Local de Entrega</title>
+    <meta name="description" content="Cadastro de novo local de entrega para clientes da Distribuidora São Paulo.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Cadastro de Novo Local de Entrega">
+    <meta property="og:description" content="Cadastro de novo local de entrega para clientes da Distribuidora São Paulo.">
+    <meta property="og:url" content="https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/cadastro-endereco/">
+    <meta property="og:image" content="https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo Distribuidora São Paulo">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="../assets/logo-mini.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../comum/estilo.css">
+</head>
+<body data-raiz="../" data-pagina="cadastro-endereco">
+    <header>
+        <div class="hd">
+            <a href="../index.html" class="logo-link" title="Voltar ao início">
+                <picture>
+                    <source media="(max-width: 560px)" srcset="../assets/logo-mobile.png" width="256" height="249">
+                    <img alt="Logo Distribuidora São Paulo" src="../assets/logo.png" class="logo" width="800" height="228">
+                </picture>
+            </a>
+            <div>
+                <b>CADASTRO DE NOVO LOCAL DE ENTREGA</b>
+                <span>Distribuidora São Paulo · Setor Comercial</span>
+            </div>
+        </div>
+        <nav id="menu" aria-label="Emissores"></nav>
+    </header>
+    <main>
+        <h1>Cadastro de Novo Local de Entrega</h1>
+        <p class="sub">Preencha os dados do novo endereço, gere o PDF e assine no gov.br.</p>
+        
+        <div id="f"></div>
+        
+        <div class="bar">
+            <button class="pri" id="go" type="button">Gerar PDF</button>
+            <button class="sec" id="clr" type="button">Limpar</button>
+        </div>
+        
+        <div id="st" role="status"></div>
+        
+        <div class="steps">
+            <p style="margin: 0;"><b>1. Depois de gerar:</b> Abra o PDF no assinador do gov.br (assinador.iti.br), assine digitalmente e envie para o representante comercial ou suporte.</p>
+            <p style="margin: 0 0 6px 0;"><b>2. Validade:</b> Este documento isenta a Distribuidora de problemas logísticos gerados por divergência do endereço fiscal.</p>
+        </div>
+        <div class="steps" style="margin-top: 10px; font-size: 0.8rem;">
+            <strong>🔒 LGPD e Privacidade:</strong> 
+            Os dados informados neste formulário são processados localmente e arquivados internamente 
+            para fins de cumprimento de obrigação legal e controle logístico.
+            Apenas o CEP digitado é enviado ao serviço público <a href="https://viacep.com.br" target="_blank" rel="noopener">ViaCEP</a>, para localizar o endereço.
+        </div>
+    </main>
+    <footer id="rodape"></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="../assets/logo-base64.js"></script>
+    <script src="../comum/layout.js"></script>
+    <script src="../comum/formulario.js"></script>
+    <script src="../comum/pdf.js"></script>
+    <script src="formulario.js"></script>
+</body>
+</html>
