@@ -213,8 +213,8 @@ function resetForm() {
 }
 
 function attachEvents() {
-  applyMask('doc', maskDoc);
-  applyMask('telefone', maskPhone);
+  applyMask('doc', maskDoc, { keyboard: 'text' });
+  applyMask('telefone', maskPhone, { keyboard: 'tel' });
   upperOnBlur(['cliente']);
 
   for (let i = 1; i <= REPEATERS.mot.max; i++) {
@@ -222,7 +222,7 @@ function attachEvents() {
     upperOnBlur([`mot${i}_nome`]);
   }
   for (let i = 1; i <= REPEATERS.vei.max; i++) {
-    applyMask(`vei${i}_placa`, maskPlate);
+    applyMask(`vei${i}_placa`, maskPlate, { keyboard: 'text' });
     upperOnBlur([`vei${i}_modelo`]);
   }
 
@@ -238,8 +238,11 @@ function attachEvents() {
   $('validade').addEventListener('change', updateEndDate);
 }
 
-/** Regras próprias: grupos adicionais incompletos e CPF dos motoristas */
+/** Regras próprias: telefone, grupos adicionais incompletos, CPF dos motoristas e placas */
 function validateGroups(setBad) {
+  const telefone = getValue('telefone');
+  if (telefone && !validatePhone(telefone)) setBad('telefone', 'Telefone inválido. Informe o DDD e o número');
+
   Object.entries(REPEATERS).forEach(([key, cfg]) => {
     for (let i = 2; i <= repCount[key]; i++) {
       if (!groupHasData(key, i)) continue;
@@ -253,6 +256,10 @@ function validateGroups(setBad) {
     const cpf = getValue(`mot${i}_cpf`);
     if (cpf && !validateCPF(cpf)) setBad(`mot${i}_cpf`, 'CPF inválido');
   }
+  for (let i = 1; i <= repCount.vei; i++) {
+    const placa = getValue(`vei${i}_placa`);
+    if (placa && !validatePlate(placa)) setBad(`vei${i}_placa`, 'Placa inválida');
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -263,16 +270,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ))
     .join('');
   attachEvents();
-  resetForm();
+  setupClearButton(resetForm);
 
-  $('clr').onclick = resetForm;
   $('go').onclick = () => {
     if (!validateForm(REQ, validateGroups)) {
       setStatus('Corrija os campos destacados.', 'err');
       return;
     }
 
-    const cliente = getValue('cliente').replace(/[^\w-]/g, '_').substring(0, 30) || 'Avulso';
+    const cliente = toFileName(getValue('cliente')) || 'Avulso';
     downloadPDF({
       build: buildAutorizacao,
       filename: `Autorizacao_Permanente_${cliente}.pdf`,

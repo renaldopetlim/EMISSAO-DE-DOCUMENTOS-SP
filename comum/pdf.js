@@ -286,17 +286,23 @@ function buildAutoFitPDF(build, logoBase64) {
   return build(0.60, logoBase64);
 }
 
+// Evita arquivos duplicados quando o botão recebe cliques seguidos
+let isGenerating = false;
+
 /**
  * Gera o PDF e inicia o download, informando o resultado na página.
  * @param {{ build: Function, filename: string, success: string }} options
  */
 async function downloadPDF({ build, filename, success }) {
+  if (isGenerating) return;
+
   // Cancela se a biblioteca de PDF não foi carregada (sem internet ou CDN bloqueado)
   if (!window.jspdf) {
     setStatus('Não foi possível carregar o gerador de PDF. Verifique a conexão com a internet e recarregue a página.', 'err');
     return;
   }
 
+  isGenerating = true;
   try {
     setStatus('Gerando PDF...');
 
@@ -327,5 +333,7 @@ async function downloadPDF({ build, filename, success }) {
         : `Não foi possível gerar o PDF: ${(err && err.message) || err}`,
       'err'
     );
+  } finally {
+    setTimeout(() => (isGenerating = false), 1000);
   }
 }

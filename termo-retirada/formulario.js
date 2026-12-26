@@ -150,11 +150,11 @@ function resetForm() {
 }
 
 function attachEvents() {
-  applyMask('doc', maskDoc);
+  applyMask('doc', maskDoc, { keyboard: 'text' });
   applyMask('repcpf', maskCPF);
-  applyMask('valor', maskMoney);
-  applyMask('zap', maskPhone);
-  applyMask('placa', maskPlate);
+  applyMask('valor', maskMoney, { fromEnd: true });
+  applyMask('zap', maskPhone, { keyboard: 'tel' });
+  applyMask('placa', maskPlate, { keyboard: 'text' });
   upperOnBlur(['cliente', 'rep']);
 
   // Pagamento à vista: exibe o aviso de 7 dias e bloqueia o campo "Prazo"
@@ -170,26 +170,35 @@ function attachEvents() {
   });
 }
 
+/** Regras próprias: CPF do representante, valor, placa e WhatsApp */
+function validateTermo(setBad) {
+  const repcpf = getValue('repcpf');
+  const valor = getValue('valor');
+  const placa = getValue('placa');
+  const zap = getValue('zap');
+
+  if (repcpf && !validateCPF(repcpf)) setBad('repcpf', 'CPF inválido');
+  if (valor && !/[1-9]/.test(valor)) setBad('valor', 'Informe um valor maior que zero');
+  if (placa && !validatePlate(placa)) setBad('placa', 'Placa inválida');
+  if (zap && !validatePhone(zap)) setBad('zap', 'Telefone inválido. Informe o DDD e o número');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   $('f').innerHTML = SCHEMA
     .map(([title, fields]) => renderFieldset(title, renderFieldGrid(fields, REQ)))
     .join('');
   attachEvents();
-  resetForm();
+  setupClearButton(resetForm);
 
-  $('clr').onclick = resetForm;
   $('go').onclick = () => {
-    const ok = validateForm(REQ, (setBad) => {
-      if (getValue('repcpf') && !validateCPF(getValue('repcpf'))) setBad('repcpf', 'CPF inválido');
-    });
-    if (!ok) {
+    if (!validateForm(REQ, validateTermo)) {
       setStatus('Corrija os campos destacados.', 'err');
       return;
     }
 
     downloadPDF({
       build: buildTermo,
-      filename: `Termo_Retirada_Pedido_${getValue('pedido').replace(/[^\w-]+/g, '_')}.pdf`,
+      filename: `Termo_Retirada_Pedido_${toFileName(getValue('pedido'))}.pdf`,
       success: 'PDF gerado com sucesso!'
     });
   };

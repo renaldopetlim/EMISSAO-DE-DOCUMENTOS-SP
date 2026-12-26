@@ -40,15 +40,20 @@ const UFS_ATENDIDAS = ['MA', 'PA'];
 let cepStatus = null;   // { digits, ok }
 let cepRequestId = 0;
 let cepAutoFill = {};   // Últimos valores preenchidos pela busca, por campo
+const CEP_TIMEOUT = 8000; // Tempo máximo de espera pela resposta, em ms
 
 /**
  * Preenche um campo com o dado do CEP. Se o CEP não traz o dado (ex: CEP único da cidade),
  * preserva o que o usuário digitou e apaga somente o que veio de uma busca anterior.
+ * Também preserva o campo alterado enquanto a busca estava em andamento.
  */
-function fillFromCEP(id, value) {
+function fillFromCEP(id, value, valueBefore) {
+  if ($(id).value !== valueBefore) return;
   const text = (value || '').toUpperCase();
-  if (text) $(id).value = text;
-  else if ($(id).value === cepAutoFill[id]) $(id).value = '';
+  if (text) {
+    $(id).value = text;
+    clearFieldError(id);
+  } else if ($(id).value === cepAutoFill[id]) $(id).value = '';
   cepAutoFill[id] = text;
 }
 
@@ -59,13 +64,20 @@ async function onCEPChange() {
 
   cepStatus = null;
   clearFieldError('cep');
+  clearFieldError('uf');
   if (digits.length < 8) return;
 
   msg.style.color = 'var(--mut)';
   msg.textContent = 'Buscando CEP...';
 
+  const before = {};
+  ['endereco', 'bairro', 'cidade'].forEach((id) => (before[id] = $(id).value));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CEP_TIMEOUT);
+
   try {
-    const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+    const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`, { signal: controller.signal });
+    if (!res.ok) throw new Error(`ViaCEP respondeu ${res.status}`);
     const data = await res.json();
     if (reqId !== cepRequestId) return; // resposta antiga, o usuário já mudou o CEP
 
@@ -78,22 +90,25 @@ async function onCEPChange() {
     cepStatus = { digits, ok: true };
     clearFieldError('cep');
 
-    fillFromCEP('endereco', data.logradouro);
-    fillFromCEP('bairro', data.bairro);
-    fillFromCEP('cidade', data.localidade);
+    fillFromCEP('endereco', data.logradouro, before.endereco);
+    fillFromCEP('bairro', data.bairro, before.bairro);
+    fillFromCEP('cidade', data.localidade, before.cidade);
 
     const uf = (data.uf || '').toUpperCase();
     const atendida = UFS_ATENDIDAS.includes(uf);
     $('uf').value = atendida ? uf : '';
     $('m_uf').textContent = atendida ? '' : `Este CEP é de ${uf}. Atendemos somente MA e PA.`;
 
-    $('numero').focus();
+    // Avança para o número somente se o usuário ainda estiver no CEP
+    if (document.activeElement === $('cep')) $('numero').focus();
   } catch (e) {
     if (reqId !== cepRequestId) return;
     // Sem conexão ou serviço fora do ar: permite preenchimento manual
     cepStatus = { digits, ok: true };
     msg.style.color = 'var(--mut)';
     msg.textContent = 'Não foi possível consultar o CEP. Preencha o endereço manualmente.';
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -169,6 +184,7 @@ function setupRCAModal(onConfirm) {
   buildRCAModal();
   applyMask('rca_cpf', maskCPF);
   const modal = createModal($('rca_modal'), { focusId: 'rca_codigo' });
+  $('rca_modal').addEventListener('input', (e) => ($(`m_${e.target.id}`).textContent = ''));
 
   $('rca_cancel').onclick = modal.close;
   $('rca_ok').onclick = () => {
@@ -300,7 +316,7 @@ function buildCadastro(scale, logoBase64, signer) {
 
 const generateCadastro = (signer) => downloadPDF({
   build: (scale, logoBase64) => buildCadastro(scale, logoBase64, signer),
-  filename: `Cadastro_Entrega_${getValue('cod_cliente').replace(/[^\w-]+/g, '_')}.pdf`,
+  filename: `Cadastro_Entrega_${toFileName(getValue('cod_cliente'))}.pdf`,
   success: 'PDF gerado com sucesso!'
 });
 
@@ -313,14 +329,18 @@ function resetForm() {
 }
 
 function attachEvents() {
-  applyMask('doc', maskDoc);
+  applyMask('doc', maskDoc, { keyboard: 'text' });
   applyMask('cep', maskCEP);
-  applyMask('telefone', maskPhone);
+  applyMask('telefone', maskPhone, { keyboard: 'tel' });
   $('cep').addEventListener('input', onCEPChange);
   upperOnBlur(['razao_social', 'endereco', 'bairro', 'cidade', 'complemento', 'ponto_referencia', 'recebedor']);
 }
 
-function validateCEP(setBad) {
+/** Regras próprias: telefone do recebedor e CEP */
+function validateCadastro(setBad) {
+  const telefone = getValue('telefone');
+  if (telefone && !validatePhone(telefone)) setBad('telefone', 'Telefone inválido. Informe o DDD e o número');
+
   const digits = onlyDigits(getValue('cep'));
   if (digits && digits.length !== 8) {
     setBad('cep', 'CEP incompleto');
@@ -334,13 +354,12 @@ document.addEventListener('DOMContentLoaded', () => {
     .map(([title, fields]) => renderFieldset(title, renderFieldGrid(fields, REQ)))
     .join('');
   attachEvents();
-  resetForm();
 
   const openRCAModal = setupRCAModal(generateCadastro);
 
-  $('clr').onclick = resetForm;
+  setupClearButton(resetForm);
   $('go').onclick = () => {
-    if (!validateForm(REQ, validateCEP)) {
+    if (!validateForm(REQ, validateCadastro)) {
       setStatus('Corrija os campos destacados.', 'err');
       return;
     }

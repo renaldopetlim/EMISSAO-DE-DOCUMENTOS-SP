@@ -27,7 +27,7 @@ Aplicação web responsiva da **Distribuidora São Paulo** que reúne, em um só
 - 👤 **Responsabilidade do RCA (Cadastro de Endereço):** Janela de identificação e aceite quando o RCA assina o documento.
 - 🔒 **Conformidade com a LGPD:** Informes transparentes sobre o tratamento e armazenamento seguro dos dados (Art. 7º, II e V da Lei nº 13.709/2018).
 - 🎭 **Validação e Máscaras em Tempo Real:**
-  - Validação algorítmica de **CPF** e **CNPJ**.
+  - Validação algorítmica de **CPF** e **CNPJ**, inclusive o CNPJ com letras.
   - Formatação de moeda em Real (**R$**).
   - Máscara para **Placa de Veículo** (padrão antigo e Mercosul) e telefone (**WhatsApp**).
   - Normalização automática para letras maiúsculas em campos de nomes.
@@ -71,6 +71,12 @@ O projeto utiliza tecnologias web nativas (*Vanilla Web Development*), eliminand
 │   └── logo-mini.ico           # Favicon
 └── README.md
 ```
+
+> **Ao publicar mudanças em arquivos `.css` ou `.js`:** aumente o número de versão (`?v=1` para `?v=2`, e assim por diante) em todas as páginas. Assim os navegadores baixam os arquivos novos sem precisar de Ctrl+F5.
+>
+> ```bash
+> sed -i 's/?v=1"/?v=2"/' index.html */index.html
+> ```
 
 > **Ao trocar a logo:** substitua `assets/logo.png` e atualize a string Base64 em `assets/logo-base64.js`. A versão em Base64 permite gerar o PDF com a logo também ao abrir o `index.html` direto do computador (`file://`).
 
