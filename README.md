@@ -44,6 +44,7 @@ O projeto utiliza tecnologias web nativas (*Vanilla Web Development*), eliminand
 ├── assets/
 │   ├── logo.png         # Logo principal da empresa (site)
 │   ├── logo-mobile.png  # Logo reduzida, usada no site em telas de até 560px
+│   ├── og-image.png     # Imagem de prévia ao compartilhar o link do site
 │   ├── logo-base64.js   # Mesma logo em Base64, usada no PDF
 │   └── logo-mini.ico    # Favicon da aplicação
 ├── index.html           # Interface principal da aplicação
