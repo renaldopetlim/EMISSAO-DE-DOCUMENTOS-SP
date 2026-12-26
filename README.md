@@ -56,6 +56,8 @@ O projeto utiliza tecnologias web nativas (*Vanilla Web Development*), eliminand
 │   └── formulario.js           # Campos, regras e conteúdo do PDF
 ├── autorizacao-permanente/     # Mesma estrutura
 ├── cadastro-endereco/          # Mesma estrutura
+├── privacidade/index.html      # Política de Privacidade (LGPD)
+├── cookies/index.html          # Política de Cookies
 ├── comum/
 │   ├── estilo.css              # Estilos de todas as páginas
 │   ├── layout.js               # Menu e rodapé
@@ -71,6 +73,8 @@ O projeto utiliza tecnologias web nativas (*Vanilla Web Development*), eliminand
 ```
 
 > **Ao trocar a logo:** substitua `assets/logo.png` e atualize a string Base64 em `assets/logo-base64.js`. A versão em Base64 permite gerar o PDF com a logo também ao abrir o `index.html` direto do computador (`file://`).
+
+> **Ao incluir métricas, cookies ou novos serviços externos:** atualize as políticas em `privacidade/` e `cookies/`, que hoje afirmam que o site não grava cookies.
 
 > **Para incluir um novo emissor:** crie a pasta com `index.html` e `formulario.js`, acrescente-o em `EMISSORES` (`comum/layout.js`) e adicione um cartão na página inicial.
 

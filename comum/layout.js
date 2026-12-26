@@ -10,7 +10,7 @@ const EMISSORES = [
   ['cadastro-endereco', 'Cadastro de Endereço']
 ];
 
-const RODAPE = `
+const renderRodape = (raiz) => `
     <div class="ft-content">
         <p>&copy; 2026 Distribuidora São Paulo · CNPJ 13.424.484/0001-48.</p>
         <p class="suporte-row">
@@ -27,6 +27,10 @@ const RODAPE = `
                 </svg>
                 (91) 99393-3024
             </a> (Analista 2)
+        </p>
+        <p>
+            <a href="${raiz}privacidade/index.html">Política de Privacidade</a> ·
+            <a href="${raiz}cookies/index.html">Política de Cookies</a>
         </p>
         <div class="dev-info">
             <span>Desenvolvido por Renaldo Petlim</span>
@@ -63,5 +67,5 @@ const RODAPE = `
     menu.innerHTML = `<div class="menu-in">${links.join('')}</div>`;
   }
 
-  document.getElementById('rodape').innerHTML = RODAPE;
+  document.getElementById('rodape').innerHTML = renderRodape(raiz);
 })();

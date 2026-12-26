@@ -183,6 +183,72 @@ h1 {
   color: var(--mut);
 }
 
+/* Páginas de política (privacidade e cookies) */
+.politica {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.politica h2 {
+  margin: 28px 0 8px;
+  font-size: 1.05rem;
+}
+
+.politica section {
+  scroll-margin-top: 12px;
+}
+
+.politica ul,
+.politica ol {
+  padding-left: 1.3rem;
+}
+
+.politica li {
+  margin-bottom: 6px;
+}
+
+.politica a {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sumario,
+.destaque {
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.sumario ol {
+  margin: 8px 0 0;
+}
+
+.destaque {
+  border-left: 4px solid var(--acc);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.86rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  background: #17264d;
+  color: #ffffff;
+}
+
 /* ==========================================================================
    5. Formulário, Fieldsets e Inputs
    ========================================================================== */
@@ -358,6 +424,34 @@ button {
 
   .cards {
     grid-template-columns: 1fr;
+  }
+
+  /* Tabelas viram blocos, com o título da coluna acima de cada valor */
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tr,
+  .tabela td {
+    display: block;
+  }
+
+  .tabela tr {
+    border-bottom: 2px solid var(--line);
+  }
+
+  .tabela td {
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  .tabela td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mut);
+    text-transform: uppercase;
   }
 
   .hd {
