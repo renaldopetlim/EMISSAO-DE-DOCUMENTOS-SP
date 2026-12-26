@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. VariáveisGlobais & Temas (Light / Dark)
+   1. Variáveis Globais & Temas (Light / Dark)
    ========================================================================== */
 :root {
   /* Paleta de Cores (Light Mode Padrão) */
@@ -81,12 +81,16 @@ header {
   gap: 14px;
 }
 
-.hd img {
-  height: 70px;
-  background: #ffffff;
-  border-radius: 6px;
-  padding: 3px;
-  background: none;
+.hd picture {
+  flex-shrink: 0;
+}
+
+.hd .logo {
+  display: block;
+  width: auto;
+  height: 58px;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .hd b {
@@ -164,26 +168,6 @@ label {
   margin-bottom: 3px;
 }
 
-input {
-  width: 100%;
-  font: inherit;
-  font-size: 1rem;
-  padding: 9px 10px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--bg);
-  color: var(--ink);
-}
-
-input:focus {
-  outline: 2px solid var(--acc);
-  outline-offset: 1px;
-}
-
-input.bad {
-  border-color: var(--err);
-}
-
 input, select {
   width: 100%;
   font: inherit;
@@ -209,12 +193,6 @@ input.bad, select.bad {
   color: var(--err);
   min-height: 0;
   margin-top: 2px;
-}
-
-.note {
-  font-size: 0.85rem;
-  color: var(--mut);
-  margin: 10px 0 0;
 }
 
 /* ==========================================================================
@@ -275,6 +253,14 @@ button {
   .g {
     grid-template-columns: 1fr;
   }
+
+  .hd {
+    justify-content: flex-start;
+  }
+
+  .hd .logo {
+    height: 60px;
+  }
 }
 
 /* ==========================================================================
@@ -299,22 +285,12 @@ footer {
   color: var(--acc);
   text-decoration: none;
   font-weight: 600;
-}
-.ft-content a:hover {
-  text-decoration: underline;
-}
-.ft-content .dev-info {
-  margin-top: 16px;
-  font-size: 0.75rem;
-  opacity: 0.85;
-}
-.ft-content a {
-  color: var(--acc);
-  text-decoration: none;
-  font-weight: 600;
   display: inline-flex; /* Adicionado para alinhar o SVG com o texto */
   align-items: center; /* Adicionado para alinhar o SVG com o texto */
   gap: 4px; /* Espaço entre o ícone e o número */
+}
+.ft-content a:hover {
+  text-decoration: underline;
 }
 /* Container Flex para alinhar toda a linha de suporte */
 .suporte-row {
@@ -324,17 +300,6 @@ footer {
   flex-wrap: wrap;
   gap: 5px; /* Espaçamento entre os blocos de texto e links */
   margin: 8px 0;
-}
-.suporte-row a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px; /* Espaçamento entre o ícone e o número */
-  color: var(--acc);
-  text-decoration: none;
-  font-weight: 600;
-}
-.suporte-row a:hover {
-  text-decoration: underline;
 }
 /* Garante que o ícone acompanhe o tamanho do texto */
 .wa-icon {

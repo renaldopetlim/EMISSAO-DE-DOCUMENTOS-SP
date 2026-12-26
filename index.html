@@ -4,14 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Termo de Autorização para Retirada de Mercadoria</title>
-    
-    <link rel="shortcut icon" href="assets/logo-mini.ico" type="image/x-icon">
+    <meta name="description" content="Emissão do termo de autorização para retirada de mercadoria da Distribuidora São Paulo · CD Alça Viária.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Termo de Autorização para Retirada de Mercadoria">
+    <meta property="og:description" content="Emissão do termo de autorização para retirada de mercadoria da Distribuidora São Paulo · CD Alça Viária.">
+
+    <link rel="icon" href="assets/logo-mini.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="hd">
-            <img alt="Logo Distribuidora São Paulo" src="assets/logo.png" class="logo">
+            <picture>
+                <source media="(max-width: 560px)" srcset="assets/logo-mobile.png" width="256" height="249">
+                <img alt="Logo Distribuidora São Paulo" src="assets/logo.png" class="logo" width="800" height="228">
+            </picture>
             <div>
                 <b>EMISSÃO DE TERMO DE RETIRADA DE MATERIAL</b>
                 <span>Distribuidora São Paulo · CD Alça Viária</span>
@@ -44,10 +52,10 @@
         </div>
     </main>
     <!-- Modal de Aviso para Pagamento À VISTA -->
-    <div id="modal-prazo" class="modal-overlay hidden">
+    <div id="modal-prazo" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-prazo-titulo" aria-describedby="modal-prazo-texto">
         <div class="modal-content">
-            <h3>⚠️ ATENÇÃO</h3>
-            <p>O PRAZO MÁXIMO PARA RETIRADA DE PEDIDOS PAGOS É DE <strong>7 DIAS</strong>.</p>
+            <h3 id="modal-prazo-titulo">⚠️ ATENÇÃO</h3>
+            <p id="modal-prazo-texto">O PRAZO MÁXIMO PARA RETIRADA DE PEDIDOS PAGOS É DE <strong>7 DIAS</strong>.</p>
             <button type="button" id="btn-fechar-modal" class="pri">Entendido</button>
         </div>
     </div>
@@ -92,7 +100,8 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="assets/logo-base64.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

@@ -42,13 +42,17 @@ O projeto utiliza tecnologias web nativas (*Vanilla Web Development*), eliminand
 ```text
 .
 ├── assets/
-│   ├── logo.png         # Logo principal da empresa
+│   ├── logo.png         # Logo principal da empresa (site)
+│   ├── logo-mobile.png  # Logo reduzida, usada no site em telas de até 560px
+│   ├── logo-base64.js   # Mesma logo em Base64, usada no PDF
 │   └── logo-mini.ico    # Favicon da aplicação
 ├── index.html           # Interface principal da aplicação
 ├── style.css            # Estilização global, temas e layout
-├── script.js           # Regras de negócio, validações e geração do PDF
+├── script.js            # Regras de negócio, validações e geração do PDF
 └── README.md            # Documentação do projeto
 ```
+
+> **Ao trocar a logo:** substitua `assets/logo.png` e atualize a string Base64 em `assets/logo-base64.js`. A versão em Base64 permite gerar o PDF com a logo também ao abrir o `index.html` direto do computador (`file://`).
 
 ---
 
