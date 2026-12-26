@@ -59,11 +59,14 @@ const getValue = (id) => ($(id).value || '').trim();
 /** Remove todos os caracteres não numéricos de uma string */
 const onlyDigits = (str) => str.replace(/\D/g, '');
 
-/** Aplica a máscara visual de CPF (000.000.000-00) */
-const maskCPF = (str) => str.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/, '$1.$2.$3-$4');
+/**
+ * Aplica a máscara visual de CPF (000.000.000-00).
+ * O separador final é removido para não travar a tecla Backspace.
+ */
+const maskCPF = (str) => str.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/, '$1.$2.$3-$4').replace(/-$/, '');
 
 /** Aplica a máscara visual de CNPJ (00.000.000/0000-00) */
-const maskCNPJ = (str) => str.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2})/, '$1.$2.$3/$4-$5');
+const maskCNPJ = (str) => str.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2})/, '$1.$2.$3/$4-$5').replace(/-$/, '');
 
 /**
  * Aplica a máscara visual de telefone/WhatsApp com suporte a 10 ou 11 dígitos:
@@ -90,27 +93,6 @@ const getToday = () => {
   const tzOffset = new Date().getTimezoneOffset() * 60000;
   return new Date(Date.now() - tzOffset).toISOString().slice(0, 10);
 };
-
-/**
- * Converte uma imagem de uma URL (ex: pasta assets) em uma string Base64 via <canvas>,
- * permitindo que a imagem seja anexada ao PDF dinamicamente.
- */
-function getBase64ImageFromUrl(url) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'Anonymous';
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      resolve(canvas.toDataURL('image/png'));
-    };
-    img.onerror = (error) => reject(error);
-    img.src = url;
-  });
-}
 
 /* ==========================================================================
    3. VALIDAÇÕES SENSÍVEIS (CPF / CNPJ / FORMULÁRIO)
@@ -233,11 +215,22 @@ function attachInputEvents() {
   const modal = $('modal-prazo');
   const btnFecharModal = $('btn-fechar-modal');
 
+  const openModal = () => {
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    if (btnFecharModal) btnFecharModal.focus();
+  };
+
+  const closeModal = () => {
+    modal.classList.add('hidden');
+    if (formaPgtoSelect) formaPgtoSelect.focus();
+  };
+
   if (formaPgtoSelect) {
     formaPgtoSelect.addEventListener('change', (e) => {
       if (e.target.value === 'A VISTA') {
         // Exibe o modal informativo (se existente)
-        if (modal) modal.classList.remove('hidden');
+        openModal();
         
         // Bloqueia e limpa o campo de prazo
         if (prazoInput) {
@@ -254,15 +247,21 @@ function attachInputEvents() {
   }
 
   if (btnFecharModal) {
-    btnFecharModal.addEventListener('click', () => {
-      modal.classList.add('hidden');
-    });
+    btnFecharModal.addEventListener('click', closeModal);
   }
 
   if (modal) {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
+      if (e.target === modal) closeModal();
+    });
+
+    // Esc fecha o aviso; Tab permanece no único botão do modal
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        if (btnFecharModal) btnFecharModal.focus();
       }
     });
   }
@@ -383,14 +382,39 @@ function buildPDF(scaleFactor, logoBase64) {
   /** Renderiza uma grade/tabela de campos chave-valor lado a lado */
   const renderGrid = (items, height = 10.2) => {
     height *= scaleFactor;
-    checkOverflow(height);
     
     const totalWeight = items.reduce((acc, item) => acc + (item[2] || 1), 0);
+    doc.setFont('helvetica', 'normal');
+
+    // Define fonte e linhas de cada célula: reduz a fonte até caber em 2 linhas e,
+    // se ainda assim não couber, aumenta a altura da linha para não cortar o texto.
+    const cells = items.map(([label, value, weight = 1]) => {
+      const colWidth = (CW * weight) / totalWeight;
+      const fitLines = (size) => {
+        doc.setFontSize(size * scaleFactor);
+        return doc.splitTextToSize(value || '', colWidth - 4);
+      };
+
+      let size = 9.5;
+      let lines = fitLines(size);
+      if (lines.length > 1) {
+        size = 7.8;
+        lines = fitLines(size);
+        while (lines.length > 2 && size > 6) {
+          size = Math.max(6, size - 0.3);
+          lines = fitLines(size);
+        }
+      }
+      return { label, colWidth, size, lines };
+    });
+
+    const maxLines = Math.max(...cells.map((cell) => cell.lines.length));
+    if (maxLines > 2) height += (maxLines - 2) * 2.5 * scaleFactor;
+    checkOverflow(height);
+
     let x = M;
 
-    items.forEach(([label, value, weight = 1]) => {
-      const colWidth = (CW * weight) / totalWeight;
-      
+    cells.forEach(({ label, colWidth, size, lines }) => {
       doc.setDrawColor(190, 198, 215);
       doc.setFillColor(245, 247, 251);
       doc.rect(x, y, colWidth, height, 'FD');
@@ -401,16 +425,9 @@ function buildPDF(scaleFactor, logoBase64) {
       doc.text(label, x + 2, y + 3.2 * scaleFactor);
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5 * scaleFactor);
-      
-      let formattedText = doc.splitTextToSize(value || '', colWidth - 4);
-      if (formattedText.length > 1) {
-        doc.setFontSize(7.8 * scaleFactor);
-        formattedText = doc.splitTextToSize(value || '', colWidth - 4).slice(0, 2);
-      }
-      
+      doc.setFontSize(size * scaleFactor);
       doc.setTextColor(25, 25, 25);
-      doc.text(formattedText, x + 2, y + (formattedText.length > 1 ? 6.2 : 7.8) * scaleFactor);
+      doc.text(lines, x + 2, y + (lines.length > 1 ? 6.2 : 7.8) * scaleFactor);
       x += colWidth;
     });
 
@@ -425,7 +442,12 @@ function buildPDF(scaleFactor, logoBase64) {
 
   if (logoBase64) {
     try {
-      doc.addImage(logoBase64, 'PNG', M, 2.8, 40, 17, undefined, 'FAST');
+      // Ajusta a logo à área de 46 x 17 mm mantendo a proporção, centralizada na faixa de 23 mm
+      const { width, height } = doc.getImageProperties(logoBase64);
+      const ratio = Math.min(46 / width, 17 / height);
+      const logoW = width * ratio;
+      const logoH = height * ratio;
+      doc.addImage(logoBase64, 'PNG', M, (23 - logoH) / 2, logoW, logoH, undefined, 'FAST');
     } catch (e) {
       console.warn('Não foi possível inserir a imagem no PDF:', e);
     }
@@ -584,11 +606,11 @@ function buildPDF(scaleFactor, logoBase64) {
 /**
  * Tenta ajustar iterativamente o tamanho dos elementos para que o PDF ocupe
  * exatamente UMA página A4. Se não for possível, retorna no menor fator aceito (0.60).
+ * As tentativas são feitas sem a logo (que não afeta a paginação) para agilizar a geração.
  */
 function buildAutoFitPDF(logoBase64) {
   for (let k = 1.15; k >= 0.60; k -= 0.01) {
-    const pdfDoc = buildPDF(k, logoBase64);
-    if (pdfDoc.getNumberOfPages() === 1) return pdfDoc;
+    if (buildPDF(k, null).getNumberOfPages() === 1) return buildPDF(k, logoBase64);
   }
   return buildPDF(0.60, logoBase64);
 }
@@ -618,16 +640,19 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Cancela se a biblioteca de PDF não foi carregada (sem internet ou CDN bloqueado)
+    if (!window.jspdf) {
+      statusEl.style.color = 'var(--err)';
+      statusEl.textContent = 'Não foi possível carregar o gerador de PDF. Verifique a conexão com a internet e recarregue a página.';
+      return;
+    }
+
     try {
       statusEl.textContent = 'Gerando PDF...';
 
-      // Tenta carregar a logo antes da criação do arquivo
-      let logoBase64 = null;
-      try {
-        logoBase64 = await getBase64ImageFromUrl('assets/logo.png');
-      } catch (e) {
-        console.warn('Não foi possível carregar a imagem assets/logo.png. Gerando sem logo.', e);
-      }
+      // Logo embutida em assets/logo-base64.js
+      const logoBase64 = typeof LOGO_BASE64 === 'string' ? LOGO_BASE64 : null;
+      if (!logoBase64) console.warn('assets/logo-base64.js não foi carregado. Gerando sem logo.');
 
       // Gera o documento ajustado
       const pdfDoc = buildAutoFitPDF(logoBase64);
