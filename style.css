@@ -1,8 +1,11 @@
 /* ==========================================================================
-   1. Variáveis Globais & Temas (Light / Dark)
+   1. Variáveis Globais (tema claro fixo)
    ========================================================================== */
 :root {
-  /* Paleta de Cores (Light Mode Padrão) */
+  /* Mantém o modo claro mesmo com o sistema ou navegador em modo escuro */
+  color-scheme: only light;
+
+  /* Paleta de Cores */
   --bg: #f5f7fb;
   --card: #ffffff;
   --ink: #17264d;
@@ -16,29 +19,6 @@
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Modo Escuro (Automático via Sistema ou Forçado via Atributo) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1526;
-    --card: #18213a;
-    --ink: #e8ecf7;
-    --mut: #a3adc2;
-    --line: #2c3a5e;
-    --err: #ff8a80;
-    --ok: #6fd58c;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0f1526;
-  --card: #18213a;
-  --ink: #e8ecf7;
-  --mut: #a3adc2;
-  --line: #2c3a5e;
-  --err: #ff8a80;
-  --ok: #6fd58c;
 }
 
 /* ==========================================================================
