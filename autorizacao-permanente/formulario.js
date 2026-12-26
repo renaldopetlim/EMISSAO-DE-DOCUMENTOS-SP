@@ -140,7 +140,7 @@ function buildAutorizacao(scale, logoBase64) {
 
   pdf.bar('1. DA DISTRIBUIDORA (EMITENTE / DEPOSITÁRIA)');
   pdf.space(0.8);
-  pdf.paragraph('DISTRIBUIDORA SÃO PAULO — O ATACADO DA CONSTRUÇÃO, inscrita no CNPJ/MF sob o nº 13.424.484/0001-48, com Centro de Distribuição na Alça Viária, Marituba/PA (“CD Alça Viária”), responsável pela guarda e liberação da mercadoria.');
+  pdf.paragraph('SÃO PAULO DISTRIBUIDORA DE MATERIAIS DE CONSTRUÇÃO LTDA (DISTRIBUIDORA SÃO PAULO — O ATACADO DA CONSTRUÇÃO), inscrita no CNPJ/MF sob o nº 13.424.484/0001-48, com Centro de Distribuição na Alça Viária, Marituba/PA (“CD Alça Viária”), responsável pela guarda e liberação da mercadoria.');
 
   pdf.bar('2. DO CLIENTE — TITULAR (OUTORGANTE)');
   pdf.grid([
