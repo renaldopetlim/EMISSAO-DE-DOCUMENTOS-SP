@@ -14,7 +14,7 @@ Aplicação web responsiva da **Distribuidora São Paulo** que reúne, em um só
 | **Autorização Permanente** | Autoriza até 6 motoristas e 4 veículos a retirar mercadorias por 30 a 180 dias |
 | **Cadastro de Endereço** | Registra um local de entrega diferente do endereço fiscal do cliente |
 
-**Acesso:** https://renaldopetlim.github.io/TERMO-DE-RETIRADA-SP/
+**Acesso:** https://renaldopetlim.github.io/EMISSAO-DE-DOCUMENTOS-SP/
 
 ---
 
