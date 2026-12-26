@@ -106,7 +106,7 @@ function buildRCAModal() {
   div.innerHTML = `
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="rca_title">
       <h3 id="rca_title">Responsabilidade do RCA</h3>
-      <p>Ao assinar como RCA, confirmo que sou responsável pelo novo endereço de entrega cadastrado neste documento. Em caso de inconsistência, será feita cobrança de taxa do RCA, inclusive no uso inapropriado do endereço.</p>
+      <p>Ao assinar como RCA, confirmo que o cliente solicitou este endereço de entrega e que conferi os dados informados. Em caso de erro, omissão ou uso indevido do endereço, estou ciente de que poderá ser cobrada a taxa prevista neste documento.</p>
       <div style="text-align:left">
         <div style="margin-bottom:10px">
           <label for="rca_codigo">Código do RCA *</label>
@@ -125,7 +125,7 @@ function buildRCAModal() {
         </div>
         <label style="text-transform:none;font-size:0.85rem;font-weight:400;display:flex;gap:8px;align-items:flex-start;color:var(--ink);">
           <input id="rca_check" type="checkbox" style="width:auto;margin-top:3px;">
-          <span>Declaro que sou responsável pelo novo endereço cadastrado.</span>
+          <span>Declaro que conferi os dados com o cliente e assumo a responsabilidade pelas informações registradas.</span>
         </label>
         <div class="msg" id="m_rca_check"></div>
       </div>
@@ -240,26 +240,42 @@ function buildCadastro(scale, logoBase64, signer) {
   ]);
   pdf.space(1.8);
 
-  pdf.bar('2. DECLARAÇÃO DE RESPONSABILIDADE E CIÊNCIA');
-  pdf.space(0.8);
-  
   const nomeCliente = getValue('razao_social') || '_________________________';
   const docCliente = getValue('doc') || '_________________________';
   const isRCA = !!(signer && signer.type === 'RCA');
-  const declNome = isRCA ? signer.name : nomeCliente;
-  const declDoc = isRCA ? signer.doc : docCliente;
-  
-  pdf.paragraph(`Eu, ${declNome}, inscrito(a) sob o CPF/CNPJ nº ${declDoc}, declaro, para todos os fins de direito e perante a São Paulo Distribuidora de Materiais de Construção LTDA, que:`);
-  
+
+  // O texto muda conforme quem assina: o cliente declara sobre o próprio cadastro,
+  // e o RCA, sobre as informações que registrou em atendimento ao cliente.
+  const abertura = isRCA
+    ? `Eu, ${signer.name}, CPF nº ${signer.doc}, código RCA ${signer.code}, responsável pelo atendimento do cliente ${nomeCliente}, CNPJ/CPF nº ${docCliente}, declaro perante a São Paulo Distribuidora de Materiais de Construção LTDA que:`
+    : `Eu, ${nomeCliente}, inscrito(a) sob o CPF/CNPJ nº ${docCliente}, declaro, para todos os fins de direito e perante a São Paulo Distribuidora de Materiais de Construção LTDA, que:`;
+
+  const declaracoes = isRCA
+    ? [
+      '1. O endereço de entrega informado no item 1 foi solicitado pelo cliente e é diferente do endereço constante no cadastro fiscal do cliente (Receita Federal/Sintegra).',
+      '2. Conferi com o cliente os dados do local de entrega e do recebedor e respondo pela exatidão das informações que registrei neste documento.',
+      '3. O cliente está ciente de que a Nota Fiscal Eletrônica (NF-e) será emitida com o local de entrega informado no item 1 (Grupo G – Identificação do Local de Entrega).',
+      '4. Comprometo-me a comunicar imediatamente à Distribuidora qualquer alteração ou erro nos dados informados.',
+      '5. Estou ciente de que, se a entrega não for concluída por erro ou omissão nos dados que informei, ou se o endereço for usado de forma indevida, poderá ser cobrada de mim a taxa correspondente, após a apuração do ocorrido e com oportunidade de me manifestar.'
+    ]
+    : [
+      '1. Estou ciente de que o endereço de entrega fornecido no item 1 é diferente do meu endereço constante no cadastro fiscal oficial (Receita Federal/Sintegra).',
+      '2. Assumo total responsabilidade pela veracidade, validade e exatidão do endereço de entrega divergente fornecido acima.',
+      '3. Autorizo, expressamente, a São Paulo Distribuidora de Materiais de Construção LTDA a emitir a Nota Fiscal Eletrônica (NF-e) com as informações do Grupo G (Identificação do Local de Entrega) conforme os dados fornecidos no item 1.',
+      '4. Comprometo-me a arcar com quaisquer custos adicionais (frete, armazenagem, taxas, etc.) decorrentes de insucesso na entrega causado por inexatidão, insuficiência ou alteração dos dados do local de entrega fornecidos neste documento.',
+      '5. Isento a São Paulo Distribuidora de Materiais de Construção LTDA de qualquer responsabilidade fiscal, tributária ou logística decorrente desta divergência de endereço.'
+    ];
+
+  pdf.bar(isRCA ? '2. DECLARAÇÃO DE RESPONSABILIDADE E CIÊNCIA DO RCA' : '2. DECLARAÇÃO DE RESPONSABILIDADE E CIÊNCIA');
+  pdf.space(0.8);
+  pdf.paragraph(abertura);
   pdf.space(2);
-  pdf.paragraph('1. Estou ciente de que o endereço de entrega fornecido no item 1 é diferente do meu endereço constante no cadastro fiscal oficial (Receita Federal/Sintegra).', 8.5, 1.2);
-  pdf.paragraph('2. Assumo total responsabilidade pela veracidade, validade e exatidão do endereço de entrega divergente fornecido acima.', 8.5, 1.2);
-  pdf.paragraph('3. Autorizo, expressamente, a São Paulo Distribuidora de Materiais de Construção LTDA a emitir a Nota Fiscal Eletrônica (NF-e) com as informações do Grupo G (Identificação do Local de Entrega) conforme os dados fornecidos no item 1.', 8.5, 1.2);
-  pdf.paragraph('4. Comprometo-me a arcar com quaisquer custos adicionais (frete, armazenagem, taxas, etc.) decorrentes de insucesso na entrega causado por inexatidão, insuficiência ou alteração dos dados do local de entrega fornecidos neste documento.', 8.5, 1.2);
-  pdf.paragraph('5. Isento a São Paulo Distribuidora de Materiais de Construção LTDA de qualquer responsabilidade fiscal, tributária ou logística decorrente desta divergência de endereço.', 8.5, 2.0);
+  declaracoes.forEach((texto, i) => {
+    pdf.paragraph(texto, 8.5, i === declaracoes.length - 1 ? 2.0 : 1.2);
+  });
 
   // --- BLOCO DE ASSINATURA GOV.BR ---
-  pdf.bar('ASSINATURA DO CLIENTE');
+  pdf.bar(isRCA ? 'ASSINATURA DO RCA' : 'ASSINATURA DO CLIENTE');
   pdf.space(0.8);
 
   const dataAtual = new Date();
