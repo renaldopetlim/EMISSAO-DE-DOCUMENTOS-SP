@@ -22,7 +22,7 @@ Uma aplicação web ágil, segura e totalmente responsiva desenvolvida para a **
   - Formatação de moeda em Real (**R$**).
   - Máscara para **Placa de Veículo** (padrão antigo e Mercosul) e telefone (**WhatsApp**).
   - Normalização automática para letras maiúsculas em campos de nomes.
-- 🌓 **Suporte a Tema Escuro (Dark Mode):** Interface adaptável às preferências do sistema operacional ou navegador.
+- ☀️ **Tema Claro Fixo:** Site e PDF sempre em modo claro, independentemente do tema do sistema operacional ou navegador.
 
 ---
 
